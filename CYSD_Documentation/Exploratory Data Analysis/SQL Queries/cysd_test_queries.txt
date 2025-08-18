@@ -1,0 +1,105 @@
+-- Switch to the 'cysd' database
+USE cysd;
+
+-- View all data from beneficiary dimension table
+SELECT * FROM beneficiary_dim;
+
+-- View all data from location dimension table
+SELECT * FROM location_dim;
+
+-- View all data from program/project dimension table
+SELECT * FROM program_project_dim;
+
+-- View all data from survey fact table
+SELECT * FROM survey_fact;
+
+
+-- Count total records in beneficiary dimension table
+SELECT COUNT(*) FROM beneficiary_dim;
+
+-- Count total records in location dimension table
+SELECT COUNT(*) FROM location_dim;
+
+-- Count total records in program/project dimension table
+SELECT COUNT(*) FROM program_project_dim;
+
+-- Count total records in survey fact table
+SELECT COUNT(*) FROM survey_fact;
+
+
+-- Fetch all details for beneficiaries linked to surveys 
+-- where the program subcategory is 'Children'
+SELECT * 
+FROM BENEFICIARY_DIM bd
+JOIN SURVEY_FACT sf 
+    ON bd.BEN_DIM_ID = sf.BEN_DIM_ID
+JOIN PROGRAM_PROJECT_DIM ppd 
+    ON PPD.PROG_PROJ_DIM_ID = sf.PROG_PROJ_DIM_ID 
+WHERE ppd.PROGRAM_SUBCATEGORY = 'Children';
+
+
+-- Delete all data from program/project dimension table
+DELETE FROM program_project_dim;
+
+-- Delete all data from beneficiary dimension table
+DELETE FROM beneficiary_dim;
+
+-- Delete all data from survey fact table
+DELETE FROM survey_fact;
+
+-- Delete all data from location dimension table
+DELETE FROM location_dim;
+
+
+-- Reset AUTO_INCREMENT counters to start from 1
+ALTER TABLE survey_fact AUTO_INCREMENT = 1;
+ALTER TABLE beneficiary_dim AUTO_INCREMENT = 1;
+ALTER TABLE location_dim AUTO_INCREMENT = 1;
+ALTER TABLE program_project_dim AUTO_INCREMENT = 1;
+
+
+-- Create backup table for beneficiary_dim as of 04-Aug-2025
+CREATE TABLE bkp_beneficiary_dim_04082025 AS
+SELECT * FROM beneficiary_dim;
+
+-- Create backup table for location_dim as of 04-Aug-2025
+CREATE TABLE bkp_location_dim_04082025 AS
+SELECT * FROM location_dim;
+
+-- Create backup table for program_project_dim as of 04-Aug-2025
+CREATE TABLE bkp_program_project_dim_04082025 AS
+SELECT * FROM program_project_dim;
+
+-- Create backup table for survey_fact as of 04-Aug-2025
+CREATE TABLE bkp_survey_fact_04082025 AS
+SELECT * FROM survey_fact;
+
+
+
+-- Fetch all male beneficiaries
+SELECT * 
+FROM BENEFICIARY_DIM bd 
+WHERE BEN_GENDER = 'Male';
+
+-- Fetch all female beneficiaries
+SELECT * 
+FROM BENEFICIARY_DIM bd 
+WHERE BEN_GENDER = 'Female';
+
+
+-- Get unique beneficiary names (no duplicates)
+SELECT DISTINCT BEN_DIM_NAME 
+FROM BENEFICIARY_DIM bd;
+
+-- Get list of all unique genders
+SELECT DISTINCT BEN_GENDER 
+FROM BENEFICIARY_DIM bd;
+
+-- Get list of all unique ages
+SELECT DISTINCT BEN_AGE 
+FROM BENEFICIARY_DIM bd;
+
+-- Get list of all unique marital statuses
+SELECT DISTINCT BEN_MARITAL_STATUS 
+FROM BENEFICIARY_DIM bd;
+
